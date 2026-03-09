@@ -396,20 +396,21 @@ export default function Portfolio() {
       )}
 
       {/* HERO */}
-      <section id="home" className="section-padding" style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "140px 32px 100px", background: "linear-gradient(180deg, #fafaf8 0%, #f0efe9 100%)" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%" }}>
+      <section id="home" className="section-padding" style={{ minHeight: "85vh", display: "flex", alignItems: "center", padding: "140px 32px 100px", background: "url('/hero-bg.jpg') center center / 100% auto no-repeat", backgroundColor: "#0a0a0a", position: "relative" }}>
+        <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)" }} />
+        <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%", position: "relative", zIndex: 1 }}>
           <div className="hero-grid" style={{ display: "flex", gap: 60, alignItems: "center" }}>
             <div style={{ flex: "1 1 55%" }}>
               <FadeIn>
-                <div className="section-label">{SITE.hero.subtitle}</div>
+                <div className="section-label" style={{ color: "rgba(255,255,255,0.7)" }}>{SITE.hero.subtitle}</div>
               </FadeIn>
               <FadeIn delay={0.1}>
-                <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(40px, 6vw, 72px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.03em", marginBottom: 24 }}>
+                <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(40px, 6vw, 72px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.03em", marginBottom: 24, color: "white" }}>
                   Kể Chuyện Bằng <span style={{ color: "var(--accent)", fontStyle: "italic" }}>Hình Ảnh</span>
                 </h1>
               </FadeIn>
               <FadeIn delay={0.2}>
-                <p style={{ fontSize: 18, lineHeight: 1.7, color: "var(--text-muted)", maxWidth: 520, marginBottom: 40 }}>
+                <p style={{ fontSize: 18, lineHeight: 1.7, color: "rgba(255,255,255,0.8)", maxWidth: 520, marginBottom: 40 }}>
                   {SITE.hero.description}
                 </p>
               </FadeIn>
