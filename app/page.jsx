@@ -8,7 +8,7 @@ const SITE = {
   hero: {
     subtitle: "Portfolio Cá Nhân",
     heading: "Kể Chuyện Bằng Hình Ảnh",
-    description: "Video Editor sống tại Việt Nam với kinh nghiệm trong mảng quay dựng, thành thạo sử dụng các công cụ AI để ứng dụng vào công việc.",
+    description: "Video Editor đam mê kể chuyện bằng hình ảnh, thành thạo dựng phim và ứng dụng AI vào sáng tạo nội dung.",
     cta: "Xem Portfolio",
   },
   services: [
@@ -90,29 +90,39 @@ export default function Portfolio() {
   };
 
   return (
-    <div style={{ fontFamily: "'DM Sans', sans-serif", color: "#1a1a1a", background: "#fafaf8", overflowX: "hidden" }}>
+    <div style={{ fontFamily: "'DM Sans', sans-serif", color: "#FFFFFF", background: "#0A0A0A", overflowX: "hidden" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
+        @keyframes pulse-dot {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        @keyframes scroll-line {
+          0%, 100% { transform: translateY(0); opacity: 1; }
+          50% { transform: translateY(20px); opacity: 0.3; }
+        }
+
         :root {
-          --bg: #fafaf8;
-          --bg-alt: #f0efe9;
-          --text: #1a1a1a;
-          --text-muted: #6b6b6b;
-          --accent: #2d6a4f;
-          --accent-light: #40916c;
-          --accent-glow: rgba(45, 106, 79, 0.08);
-          --border: rgba(0,0,0,0.08);
+          --bg: #0A0A0A;
+          --bg-alt: #111111;
+          --card-bg: #1A1A1A;
+          --text: #FFFFFF;
+          --text-muted: #999999;
+          --accent: #4ADE80;
+          --accent-light: #4ADE80;
+          --accent-glow: rgba(74, 222, 128, 0.08);
+          --border: rgba(255,255,255,0.1);
           --radius: 16px;
           --serif: 'Playfair Display', Georgia, serif;
           --sans: 'DM Sans', -apple-system, sans-serif;
         }
 
         .nav-link {
-          color: var(--text-muted);
+          color: rgba(255,255,255,0.6);
           text-decoration: none;
           font-size: 14px;
           font-weight: 500;
@@ -138,7 +148,7 @@ export default function Portfolio() {
           gap: 8px;
           padding: 14px 32px;
           background: var(--accent);
-          color: white;
+          color: #0A0A0A;
           border: none;
           border-radius: 100px;
           font-family: var(--sans);
@@ -152,7 +162,7 @@ export default function Portfolio() {
         .btn-primary:hover {
           background: var(--accent-light);
           transform: translateY(-2px);
-          box-shadow: 0 12px 40px rgba(45,106,79,0.25);
+          box-shadow: 0 12px 40px rgba(74,222,128,0.25);
         }
 
         .btn-outline {
@@ -161,8 +171,8 @@ export default function Portfolio() {
           gap: 8px;
           padding: 13px 30px;
           background: transparent;
-          color: var(--text);
-          border: 1.5px solid var(--border);
+          color: #FFFFFF;
+          border: 1.5px solid rgba(255,255,255,0.2);
           border-radius: 100px;
           font-family: var(--sans);
           font-size: 15px;
@@ -248,7 +258,7 @@ export default function Portfolio() {
           padding: 40px 32px;
           border: 1px solid var(--border);
           border-radius: var(--radius);
-          background: white;
+          background: var(--card-bg);
           transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
           position: relative;
           overflow: hidden;
@@ -265,7 +275,7 @@ export default function Portfolio() {
         }
         .service-card:hover {
           border-color: transparent;
-          box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+          box-shadow: 0 20px 60px rgba(0,0,0,0.3);
           transform: translateY(-4px);
         }
         .service-card:hover::before { transform: scaleX(1); }
@@ -303,7 +313,7 @@ export default function Portfolio() {
           top: 50%; left: 50%;
           transform: translate(-50%,-50%) scale(0.8);
           width: 48px; height: 48px;
-          background: rgba(255,255,255,0.95);
+          background: rgba(26,26,26,0.9);
           border-radius: 50%;
           display: flex;
           align-items: center;
@@ -326,7 +336,7 @@ export default function Portfolio() {
         .mobile-menu {
           position: fixed;
           inset: 0;
-          background: rgba(250,250,248,0.98);
+          background: rgba(10,10,10,0.98);
           backdrop-filter: blur(20px);
           z-index: 999;
           display: flex;
@@ -345,6 +355,7 @@ export default function Portfolio() {
           .projects-grid { grid-template-columns: 1fr !important; }
           .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .gallery-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .about-grid { flex-direction: column !important; }
           .footer-grid { grid-template-columns: 1fr !important; text-align: center; }
           .section-padding { padding: 80px 20px !important; }
         }
@@ -353,7 +364,7 @@ export default function Portfolio() {
       {/* NAV */}
       <nav style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-        background: scrolled ? "rgba(250,250,248,0.92)" : "transparent",
+        background: scrolled ? "rgba(10,10,10,0.92)" : "transparent",
         backdropFilter: scrolled ? "blur(20px)" : "none",
         borderBottom: scrolled ? "1px solid var(--border)" : "none",
         transition: "all 0.4s",
@@ -362,7 +373,7 @@ export default function Portfolio() {
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }} onClick={() => scrollTo("home")}>
             <img src="/avatar.jpg" alt="Tien Dat" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover' }} />
-            <span style={{ fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" }}>Tien Dat</span>
+            <span style={{ fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em", color: "#FFFFFF" }}>Tien Dat</span>
           </div>
 
           <div className="desktop-nav" style={{ display: "flex", gap: 32, alignItems: "center" }}>
@@ -371,16 +382,20 @@ export default function Portfolio() {
                 {label}
               </span>
             ))}
-            <button className="btn-primary" onClick={() => scrollTo("contact")} style={{ padding: "10px 24px", fontSize: 14 }}>Liên Hệ</button>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: 8 }}>
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#4ADE80", display: "inline-block", animation: "pulse-dot 2s ease-in-out infinite" }} />
+              <span style={{ fontSize: 12, color: "#4ADE80", fontWeight: 600 }}>Available</span>
+            </div>
+            <button onClick={() => scrollTo("contact")} style={{ padding: "10px 24px", fontSize: 14, background: "transparent", border: "1px solid rgba(255,255,255,0.3)", color: "#FFFFFF", borderRadius: 100, fontFamily: "var(--sans)", fontWeight: 600, cursor: "pointer", transition: "all 0.3s" }}>Liên Hệ</button>
           </div>
 
           <button className="mobile-btn" onClick={() => setMenuOpen(!menuOpen)} style={{
             display: "none", background: "none", border: "none", cursor: "pointer", padding: 8,
             flexDirection: "column", gap: 5, zIndex: 1001,
           }}>
-            <span style={{ width: 24, height: 2, background: menuOpen ? "transparent" : "var(--text)", transition: "0.3s" }} />
-            <span style={{ width: 24, height: 2, background: "var(--text)", transform: menuOpen ? "rotate(45deg) translate(0, -3.5px)" : "none", transition: "0.3s" }} />
-            <span style={{ width: 24, height: 2, background: "var(--text)", transform: menuOpen ? "rotate(-45deg) translate(0, 3.5px)" : "none", transition: "0.3s" }} />
+            <span style={{ width: 24, height: 2, background: menuOpen ? "transparent" : "#FFFFFF", transition: "0.3s" }} />
+            <span style={{ width: 24, height: 2, background: "#FFFFFF", transform: menuOpen ? "rotate(45deg) translate(0, -3.5px)" : "none", transition: "0.3s" }} />
+            <span style={{ width: 24, height: 2, background: "#FFFFFF", transform: menuOpen ? "rotate(-45deg) translate(0, 3.5px)" : "none", transition: "0.3s" }} />
           </button>
         </div>
       </nav>
@@ -396,89 +411,89 @@ export default function Portfolio() {
       )}
 
       {/* HERO */}
-      <section id="home" className="section-padding" style={{ minHeight: "85vh", display: "flex", alignItems: "center", padding: "140px 32px 100px", background: "url('/hero-bg.jpg') center center / 100% auto no-repeat", backgroundColor: "#0a0a0a", position: "relative" }}>
-        <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)" }} />
-        <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%", position: "relative", zIndex: 1 }}>
-          <div className="hero-grid" style={{ display: "flex", gap: 60, alignItems: "center" }}>
-            <div style={{ flex: "1 1 55%" }}>
-              <FadeIn>
-                <div className="section-label" style={{ color: "rgba(255,255,255,0.7)" }}>{SITE.hero.subtitle}</div>
-              </FadeIn>
-              <FadeIn delay={0.1}>
-                <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(40px, 6vw, 72px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.03em", marginBottom: 24, color: "white" }}>
-                  Kể Chuyện Bằng <span style={{ color: "var(--accent)", fontStyle: "italic" }}>Hình Ảnh</span>
-                </h1>
-              </FadeIn>
-              <FadeIn delay={0.2}>
-                <p style={{ fontSize: 18, lineHeight: 1.7, color: "rgba(255,255,255,0.8)", maxWidth: 520, marginBottom: 40 }}>
-                  {SITE.hero.description}
-                </p>
-              </FadeIn>
-              <FadeIn delay={0.3}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-                  <button className="btn-primary" onClick={() => scrollTo("projects")}>
-                    {SITE.hero.cta}
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </button>
-                  <button className="btn-outline" onClick={() => scrollTo("about")}>
-                    Tìm Hiểu Thêm
-                  </button>
-                </div>
-              </FadeIn>
-            </div>
-            <div style={{ flex: "1 1 40%", position: "relative" }}>
-              <FadeIn delay={0.2} direction="left">
-                <img src="/hero.jpg" alt="Nguyen Tien Dat" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 24, aspectRatio: '3/4' }} />
-              </FadeIn>
-            </div>
+      <section id="home" style={{ minHeight: "100vh", display: "flex", alignItems: "center", position: "relative", background: "#0A0A0A", overflow: "hidden" }}>
+        {/* Portrait on the right with gradient mask */}
+        <div style={{ position: "absolute", top: 0, right: 0, bottom: 0, width: "55%", zIndex: 0 }}>
+          <img src="/about-portrait.jpg" alt="" style={{
+            width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% center",
+            filter: "grayscale(80%) contrast(1.1)",
+            maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.1) 10%, rgba(0,0,0,0.5) 30%, rgba(0,0,0,1) 50%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.1) 10%, rgba(0,0,0,0.5) 30%, rgba(0,0,0,1) 50%)",
+          }} />
+        </div>
+        <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%", position: "relative", zIndex: 1, padding: "140px 32px 100px" }}>
+          <div style={{ maxWidth: 650 }}>
+            <FadeIn>
+              <div className="section-label" style={{ color: "rgba(255,255,255,0.5)", marginBottom: 28 }}>{SITE.hero.subtitle}</div>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(56px, 8vw, 90px)", fontWeight: 700, lineHeight: 1.0, letterSpacing: "-0.03em", marginBottom: 8, color: "#FFFFFF" }}>
+                KỂ CHUYỆN
+              </h1>
+              <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(32px, 4.5vw, 52px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 32, color: "#4ADE80" }}>
+                Bằng Hình Ảnh
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <p style={{ fontSize: 18, lineHeight: 1.8, color: "rgba(255,255,255,0.65)", maxWidth: 520, marginBottom: 40 }}>
+                {SITE.hero.description}
+              </p>
+            </FadeIn>
+            <FadeIn delay={0.3}>
+              <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <button style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", background: "transparent", border: "1.5px solid #4ADE80", color: "#4ADE80", borderRadius: 100, fontFamily: "var(--sans)", fontSize: 15, fontWeight: 600, letterSpacing: "0.02em", cursor: "pointer", transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)" }} onClick={() => scrollTo("projects")}>
+                  {SITE.hero.cta}
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </button>
+                <button style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 30px", background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.1)", color: "#FFFFFF", borderRadius: 100, fontFamily: "var(--sans)", fontSize: 15, fontWeight: 500, cursor: "pointer", transition: "all 0.3s" }} onClick={() => scrollTo("about")}>
+                  Tìm Hiểu Thêm
+                </button>
+              </div>
+            </FadeIn>
           </div>
+        </div>
+        {/* Scroll indicator */}
+        <div style={{ position: "absolute", bottom: 40, left: 32, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, zIndex: 2 }}>
+          <span style={{ transform: "rotate(-90deg)", fontSize: 11, letterSpacing: "0.2em", color: "rgba(255,255,255,0.3)", fontWeight: 500 }}>SCROLL</span>
+          <div style={{ width: 1, height: 40, background: "linear-gradient(to bottom, #4ADE80, transparent)", animation: "scroll-line 2s ease-in-out infinite" }} />
         </div>
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="section-padding" style={{ padding: "120px 32px", background: "var(--bg)" }}>
+      <section id="about" className="section-padding" style={{ padding: "120px 32px 80px", background: "#080808" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <div style={{ display: "flex", gap: 80, alignItems: "center", flexWrap: "wrap" }}>
-            <FadeIn style={{ flex: "1 1 400px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                {[
-                  { bg: "linear-gradient(135deg, #264653, #2a9d8f)", label: "Video" },
-                  { bg: "linear-gradient(135deg, #e76f51, #f4a261)", label: "Nội Dung AI" },
-                  { bg: "linear-gradient(135deg, #1a1a2e, #16213e)", label: "Website" },
-                  { bg: "linear-gradient(135deg, #2d6a4f, #40916c)", label: "Sáng Tạo" },
-                ].map((item, i) => (
-                  <div key={i} style={{
-                    aspectRatio: "1", borderRadius: 16, background: item.bg,
-                    display: "flex", alignItems: "flex-end", padding: 20,
-                    transform: i % 2 === 1 ? "translateY(24px)" : "none",
-                  }}>
-                    <span style={{ color: "white", fontSize: 14, fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>{item.label}</span>
-                  </div>
-                ))}
+          <div className="about-grid" style={{ display: "flex", gap: 60, alignItems: "center" }}>
+            <FadeIn style={{ flex: "1 1 45%" }}>
+              <div style={{ position: "relative", overflow: "hidden" }}>
+                <img src="/about-editing.jpg" alt="Nguyen Tien Dat" style={{ width: "100%", maxHeight: 500, objectFit: "cover", objectPosition: "center top", display: "block", filter: "brightness(1.15) contrast(1.05)", maskImage: "linear-gradient(to right, black 60%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, black 60%, transparent 100%)" }} />
+                <div style={{ position: "absolute", inset: 0, background: "rgba(61, 220, 132, 0.06)", mixBlendMode: "multiply", pointerEvents: "none" }} />
+                <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "30%", background: "linear-gradient(to top, #080808, transparent)", pointerEvents: "none" }} />
               </div>
             </FadeIn>
-            <div style={{ flex: "1 1 400px" }}>
+            <div style={{ flex: "1 1 55%" }}>
               <FadeIn>
                 <div className="section-label">Giới Thiệu</div>
               </FadeIn>
               <FadeIn delay={0.1}>
-                <h2 className="section-title" style={{ marginBottom: 24 }}>
-                  Nơi Sáng Tạo Gặp <span style={{ color: "var(--accent)", fontStyle: "italic" }}>Công Nghệ</span>
+                <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(40px, 4vw, 64px)", fontWeight: 700, lineHeight: 1.15, color: "var(--text)", letterSpacing: "-0.02em", marginBottom: 24 }}>
+                  Nơi Sáng Tạo<br />Gặp <span style={{ color: "var(--accent)", fontStyle: "italic" }}>Công Nghệ</span>
                 </h2>
               </FadeIn>
               <FadeIn delay={0.2}>
-                <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-muted)", marginBottom: 20 }}>
-                  Tiến Đạt là một Video Editor với niềm đam mê kể chuyện bằng hình ảnh. Chuyên sản xuất nội dung video chất lượng cao cho mạng xã hội, thương hiệu và doanh nghiệp.
-                </p>
-                <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-muted)", marginBottom: 32 }}>
-                  Kết hợp kỹ năng dựng phim chuyên nghiệp với các công cụ AI tiên tiến để tạo ra nội dung sáng tạo, thu hút và hiệu quả. Mỗi dự án đều được đầu tư tâm huyết từ ý tưởng đến sản phẩm cuối cùng.
+                <p style={{ fontSize: 17, lineHeight: 1.9, color: "rgba(255,255,255,0.7)", marginBottom: 36, maxWidth: 590 }}>
+                  Video Editor với niềm đam mê kể chuyện bằng hình ảnh. Chuyên sản xuất nội dung video chất lượng cao, kết hợp kỹ năng dựng phim chuyên nghiệp với các công cụ AI tiên tiến để tạo ra nội dung sáng tạo và hiệu quả.
                 </p>
               </FadeIn>
               <FadeIn delay={0.3}>
-                <button className="btn-primary" onClick={() => scrollTo("services")}>
+                <button style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", background: "transparent", border: "1px solid rgba(74,222,128,0.5)", color: "#4ADE80", borderRadius: 100, fontFamily: "var(--sans)", fontSize: 15, fontWeight: 600, cursor: "pointer", transition: "all 0.3s" }} onClick={() => scrollTo("services")}>
                   Dịch Vụ
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </button>
+                <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap" }}>
+                  {["Claude AI", "After Effects", "Kling AI", "CapCut", "Nano Banana"].map(tag => (
+                    <span key={tag} style={{ display: "inline-flex", padding: "8px 16px", borderRadius: 100, border: "1px solid rgba(255,255,255,0.2)", fontSize: 13, color: "rgba(255,255,255,0.6)", marginRight: 8, marginBottom: 8 }}>{tag}</span>
+                  ))}
+                </div>
               </FadeIn>
             </div>
           </div>
@@ -486,7 +501,7 @@ export default function Portfolio() {
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="section-padding" style={{ padding: "120px 32px", background: "white" }}>
+      <section id="services" className="section-padding" style={{ padding: "120px 32px", background: "var(--bg)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 64 }}>
             <FadeIn>
@@ -501,7 +516,7 @@ export default function Portfolio() {
               </p>
             </FadeIn>
           </div>
-          <div className="services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+          <div className="services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, maxWidth: 960, margin: "0 auto" }}>
             {SITE.services.map((s, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <div className="service-card">
@@ -555,7 +570,7 @@ export default function Portfolio() {
       </section>
 
       {/* GALLERY (Instagram-style) */}
-      <section style={{ padding: "80px 32px", background: "white" }}>
+      <section style={{ padding: "80px 32px", background: "var(--card-bg)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <FadeIn>
             <div style={{ textAlign: "center", marginBottom: 48 }}>
@@ -584,48 +599,6 @@ export default function Portfolio() {
                 </div>
               </FadeIn>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" className="section-padding" style={{ padding: "120px 32px", background: "var(--bg)" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <div style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}>
-            <FadeIn>
-              <div className="section-label" style={{ justifyContent: "center" }}>Liên Hệ</div>
-            </FadeIn>
-            <FadeIn delay={0.1}>
-              <h2 className="section-title" style={{ marginBottom: 20 }}>
-                Hãy Cùng Tạo Nên Điều <span style={{ color: "var(--accent)", fontStyle: "italic" }}>Tuyệt Vời</span>
-              </h2>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--text-muted)", marginBottom: 48 }}>
-                Bạn muốn nâng tầm nội dung marketing? Hãy liên hệ để trao đổi về dự án của bạn.
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.3}>
-              <div style={{ display: "flex", flexDirection: "column", gap: 20, background: "white", padding: 48, borderRadius: 20, border: "1px solid var(--border)" }}>
-                {[
-                  { icon: "✉", label: "Email", value: SITE.contact.email },
-                  { icon: "☎", label: "Điện Thoại", value: SITE.contact.phone },
-                  { icon: "📍", label: "Địa Điểm", value: SITE.contact.location },
-                ].map((c, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 20px", borderRadius: 12, background: "var(--bg)", textAlign: "left" }}>
-                    <div style={{ width: 44, height: 44, borderRadius: 12, background: "var(--accent-glow)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>{c.icon}</div>
-                    <div>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", letterSpacing: "0.05em", textTransform: "uppercase" }}>{c.label}</div>
-                      <div style={{ fontSize: 16, fontWeight: 600, color: "var(--text)" }}>{c.value}</div>
-                    </div>
-                  </div>
-                ))}
-                <button className="btn-primary" style={{ width: "100%", justifyContent: "center", marginTop: 8 }}>
-                  Bắt Đầu Dự Án
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </button>
-              </div>
-            </FadeIn>
           </div>
         </div>
       </section>
