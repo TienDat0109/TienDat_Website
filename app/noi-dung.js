@@ -76,15 +76,15 @@ export const CHU_HAI_BEN = {
   phai: ["Ý tưởng của bạn,", "câu chuyện của thương hiệu,", "kể lại bằng hình ảnh"],
 };
 
-// Dải khách hàng chạy ngang. Hiện là chữ, khi có logo thì thêm "logo": "/logo/ten.png"
+// Dải khách hàng chạy ngang. Có "logo" thì hiện logo (màu trắng), không có thì hiện chữ.
+// Logo đặt trong thư mục public/logo/. "cao": chiều cao logo (điểm ảnh), logo vuông nên cao hơn logo dài.
 export const KHACH_HANG = [
-  { ten: "Bee Construction" },
-  { ten: "Dang Law Group" },
-  { ten: "LT Commercial Group" },
-  { ten: "T98 Rehab & Chiropractic" },
-  { ten: "Miami Vice Luxury Retreat" },
-  { ten: "MinAI" },
-  { ten: "Dacy Business Park" },
+  { ten: "Bee Construction", logo: "/logo/bee-construction.png", cao: 58 },
+  { ten: "Dang Law Group", logo: "/logo/dang-law-group.png", cao: 62 },
+  { ten: "LT Commercial Group", logo: "/logo/lt-commercial-group.png", cao: 62 },
+  { ten: "T98 Rehab & Chiropractic", logo: "/logo/t98.png", cao: 54 },
+  { ten: "Miami Vice Luxury Retreat", logo: "/logo/miami-vice.png", cao: 46 },
+  { ten: "BOND", logo: "/logo/bond.png", cao: 36 },
 ];
 export const CAU_KHACH_HANG = "Đồng hành cùng các thương hiệu tại Việt Nam và Mỹ";
 
