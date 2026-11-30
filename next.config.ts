@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // ẩn nút "N / Issue" của công cụ chạy thử ở góc màn hình
+  devIndicators: false,
 };
 
 export default nextConfig;

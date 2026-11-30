@@ -1,42 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ===== Bảng màu chung (đổi ở đây là đổi cả trang) ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nen: #050608;
+  --nen-2: #0d0e11;
+  --chu: #f4f5f7;
+  --chu-mo: rgba(244, 245, 247, 0.62);
+  --vien: rgba(255, 255, 255, 0.1);
+  --nhan-1: #f0c255; /* vàng */
+  --nhan-2: #f75981; /* hồng */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-shoulders: "Big Shoulders Display", sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-html,
+/* "clip" cắt phần tràn ngang mà không làm rộng màn hình điện thoại */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* Chữ có màu chuyển vàng sang hồng */
+.chu-nhan {
+  background: linear-gradient(267deg, var(--nhan-1) 0%, var(--nhan-2) 114.88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.nen-nhan {
+  background: linear-gradient(90deg, var(--nhan-1) 0%, var(--nhan-2) 50%, var(--nhan-1) 100%);
+  background-size: 200% 100%;
+  transition: background-position 0.6s ease;
+}
+.nen-nhan:hover {
+  background-position: 100% 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.an-thanh-cuon {
+  scrollbar-width: none;
+}
+.an-thanh-cuon::-webkit-scrollbar {
+  display: none;
 }
