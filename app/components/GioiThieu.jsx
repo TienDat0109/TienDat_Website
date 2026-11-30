@@ -132,7 +132,7 @@ function BaAnhMayTinh() {
           style={{ width: rongGiua, height: caoGiua, borderRadius: boGoc, rotateX: gapXoay, scale: gapCo, opacity: moGiua, transformOrigin: "top center" }}
           className={`${the} z-20`}
         >
-          <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="1090px" className="object-cover" style={{ objectPosition: "50% 30%" }} />
+          <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="1090px" className="object-cover" style={{ objectPosition: "50% 40%" }} />
           {/* video nằm đè lên ảnh; nếu video chưa tải được thì vẫn thấy ảnh */}
           {/* ảnh mờ tối đi, video dọc hiện thành khung điện thoại ở giữa */}
           <motion.div style={{ opacity: moVideoNen }} className="absolute inset-0 z-10 bg-black/55 backdrop-blur-md">
@@ -185,9 +185,9 @@ function BaAnhDienThoai() {
         </div>
       </div>
       <div className="relative h-[340px] overflow-hidden rounded-2xl border border-white/10 sm:h-[460px]">
-        <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 30%" }} />
+        <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 40%" }} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-end justify-center pb-6">
           <NutTron sang chu={GIOI_THIEU.nutGiua} onClick={() => moVideo(GIOI_THIEU.videoGiua)} />
         </div>
       </div>
