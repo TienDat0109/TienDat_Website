@@ -102,7 +102,7 @@ export const GIOI_THIEU = {
   moTaSo:
     "dự án video, hình ảnh AI và website đã hoàn thành cho các thương hiệu tại Việt Nam và Mỹ.",
   anhTrai: "/about-editing.jpg",
-  anhGiua: "/about-portrait.jpg",
+  anhGiua: "/chan-dung.jpg",
   anhPhai: "/about-ai.jpg",
   // video chạy nền ở ảnh giữa khi phóng to (Vimeo)
   videoGiua: "1172110129",

@@ -9,6 +9,7 @@ import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-mot
 import { ArrowUpRight, Play } from "lucide-react";
 import { GIOI_THIEU } from "../noi-dung";
 import { moVideo } from "./XemVideo";
+import { CanhRobot, CanhLaptop } from "./Canh3D";
 
 const khungChu = { an: {}, hien: { transition: { staggerChildren: 0.012, delayChildren: 0.15 } } };
 const motChu = { an: { opacity: 0, y: 15 }, hien: { opacity: 1, y: 0, transition: { type: "spring", damping: 24, stiffness: 150 } } };
@@ -124,14 +125,14 @@ function BaAnhMayTinh() {
           style={{ width: rongBen, opacity: moBen, marginRight: khoangBen, rotateX: gapXoay, scale: gapCo, transformOrigin: "top center" }}
           className={`${the} h-[320px] rounded-2xl`}
         >
-          <Image src={GIOI_THIEU.anhTrai} alt="" fill sizes="320px" className="object-cover" />
+          <CanhRobot nhan="AI Video" />
         </motion.div>
 
         <motion.div
           style={{ width: rongGiua, height: caoGiua, borderRadius: boGoc, rotateX: gapXoay, scale: gapCo, opacity: moGiua, transformOrigin: "top center" }}
           className={`${the} z-20`}
         >
-          <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="1090px" className="object-cover" />
+          <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="1090px" className="object-cover" style={{ objectPosition: "50% 30%" }} />
           {/* video nằm đè lên ảnh; nếu video chưa tải được thì vẫn thấy ảnh */}
           {/* ảnh mờ tối đi, video dọc hiện thành khung điện thoại ở giữa */}
           <motion.div style={{ opacity: moVideoNen }} className="absolute inset-0 z-10 bg-black/55 backdrop-blur-md">
@@ -162,7 +163,7 @@ function BaAnhMayTinh() {
           style={{ width: rongBen, opacity: moBen, marginLeft: khoangBen, rotateX: gapXoay, scale: gapCo, transformOrigin: "top center" }}
           className={`${the} h-[320px] rounded-2xl`}
         >
-          <Image src={GIOI_THIEU.anhPhai} alt="" fill sizes="320px" className="object-cover" />
+          <CanhLaptop nhan="Website" />
         </motion.div>
       </div>
       <div className="mt-6 flex w-full justify-end">
@@ -176,14 +177,15 @@ function BaAnhDienThoai() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="grid grid-cols-2 gap-3">
-        {[GIOI_THIEU.anhTrai, GIOI_THIEU.anhPhai].map((a) => (
-          <div key={a} className="relative h-[200px] overflow-hidden rounded-2xl border border-white/10 sm:h-[300px]">
-            <Image src={a} alt="" fill sizes="50vw" className="object-cover" />
-          </div>
-        ))}
+        <div className="relative h-[200px] overflow-hidden rounded-2xl border border-white/10 sm:h-[300px]">
+          <CanhRobot nhan="AI Video" />
+        </div>
+        <div className="relative h-[200px] overflow-hidden rounded-2xl border border-white/10 sm:h-[300px]">
+          <CanhLaptop nhan="Website" />
+        </div>
       </div>
       <div className="relative h-[340px] overflow-hidden rounded-2xl border border-white/10 sm:h-[460px]">
-        <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="100vw" className="object-cover" />
+        <Image src={GIOI_THIEU.anhGiua} alt="Nguyễn Tiến Đạt" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 30%" }} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center">
           <NutTron sang chu={GIOI_THIEU.nutGiua} onClick={() => moVideo(GIOI_THIEU.videoGiua)} />
