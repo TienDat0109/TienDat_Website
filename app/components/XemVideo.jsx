@@ -25,17 +25,21 @@ export function linkNhung(v, { nen = false } = {}) {
 
 export function moVideo(video, ngang = false) {
   const v = typeof video === "string" ? { vimeo: video, ngang } : video;
-  window.dispatchEvent(new CustomEvent("xem-video", { detail: { ma: linkNhung(v), ngang: !!v.ngang } }));
+  // file mp4 lưu trên trang: phát bằng thẻ video có sẵn của trình duyệt
+  const chiTiet = v.mp4 ? { ma: v.mp4, mp4: true, ngang: !!v.ngang } : { ma: linkNhung(v), ngang: !!v.ngang };
+  window.dispatchEvent(new CustomEvent("xem-video", { detail: chiTiet }));
 }
 
 export default function XemVideo() {
   const [ma, setMa] = useState(null);
   const [ngang, setNgang] = useState(false);
+  const [laMp4, setLaMp4] = useState(false);
 
   useEffect(() => {
     const mo = (e) => {
       setMa(e.detail.ma);
       setNgang(e.detail.ngang);
+      setLaMp4(!!e.detail.mp4);
     };
     const phim = (e) => e.key === "Escape" && setMa(null);
     window.addEventListener("xem-video", mo);
@@ -76,6 +80,9 @@ export default function XemVideo() {
               ngang ? "aspect-video w-full max-w-[1100px]" : "aspect-[9/16] h-[86vh] max-w-full"
             }`}
           >
+            {laMp4 ? (
+              <video src={ma} autoPlay controls playsInline className="h-full w-full bg-black object-contain" />
+            ) : (
             <iframe
               src={ma}
               className="h-full w-full"
@@ -83,6 +90,7 @@ export default function XemVideo() {
               allowFullScreen
               title="Video"
             />
+            )}
           </motion.div>
         </motion.div>
       )}

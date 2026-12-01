@@ -152,11 +152,14 @@ function BaAnhMayTinh() {
             <div className="absolute left-1/2 top-1/2 aspect-[9/16] h-[88%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[22px] border border-white/20 bg-black shadow-[0_30px_80px_rgba(0,0,0,.7)] md:left-[66%]">
               <img src={GIOI_THIEU.anhVideoGiua} alt="" className="absolute inset-0 h-full w-full object-cover" />
               {chayVideo && (
-                <iframe
-                  src={`https://player.vimeo.com/video/${GIOI_THIEU.videoGiua}?background=1&autoplay=1&loop=1&muted=1`}
-                  className="pointer-events-none absolute inset-0 h-full w-full"
-                  allow="autoplay"
-                  title="Showreel"
+                <video
+                  src={GIOI_THIEU.videoGiua.nen}
+                  poster={GIOI_THIEU.anhVideoGiua}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 />
               )}
             </div>

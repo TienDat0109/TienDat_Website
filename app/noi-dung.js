@@ -104,9 +104,10 @@ export const GIOI_THIEU = {
   anhTrai: "/about-editing.jpg",
   anhGiua: "/chan-dung-ngang.jpg",
   anhPhai: "/about-ai.jpg",
-  // video chạy nền ở ảnh giữa khi phóng to (Vimeo)
-  videoGiua: "1172110129",
-  anhVideoGiua: "/thumbnails/bee-construction.jpg", // ảnh hiện trong lúc chờ video tải
+  // Showreel tự dựng, lưu ngay trên trang (thư mục public/showreel)
+  // mp4: bản đầy đủ có tiếng (mở khi bấm nút), nen: bản nhẹ không tiếng chạy trong khung điện thoại
+  videoGiua: { mp4: "/showreel/showreel.mp4", nen: "/showreel/showreel-nen.mp4" },
+  anhVideoGiua: "/showreel/anh-cho.jpg", // ảnh hiện trong lúc chờ video tải
   nutGiua: "Xem showreel",
   nutDuoi: "Liên hệ với mình",
 };
