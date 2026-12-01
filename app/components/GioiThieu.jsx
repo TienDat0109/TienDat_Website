@@ -100,21 +100,25 @@ function NutTron({ chu, href, onClick, sang }) {
 
 function BaAnhMayTinh() {
   const khung = useRef(null);
-  const { scrollYProgress } = useScroll({ target: khung, offset: ["start end", "end start"] });
+  // tiến trình chạy từ lúc khung ló ở đáy màn hình đến lúc mép trên khung cách đỉnh màn hình 12%,
+  // nên khung Showreel mở hết cỡ khi cả khung còn nằm trọn trên màn hình
+  const { scrollYProgress } = useScroll({ target: khung, offset: ["start end", "start 0.12"] });
+  // riêng việc chạy video: theo cả quãng khung đi qua màn hình
+  const { scrollYProgress: quaManHinh } = useScroll({ target: khung, offset: ["start end", "end start"] });
 
-  const gapXoay = useTransform(scrollYProgress, [0, 0.25], [-70, 0]);
-  const gapCo = useTransform(scrollYProgress, [0, 0.25], [0.85, 1]);
-  const moBen = useTransform(scrollYProgress, [0, 0.22, 0.35, 0.55], [0, 1, 1, 0]);
-  const moGiua = useTransform(scrollYProgress, [0, 0.22], [0, 1]);
-  const rongBen = useTransform(scrollYProgress, [0.35, 0.65], ["29%", "0%"]);
-  const khoangBen = useTransform(scrollYProgress, [0.35, 0.65], [16, 0]);
-  const rongGiua = useTransform(scrollYProgress, [0.35, 0.65], ["39%", "100%"]);
-  const caoGiua = useTransform(scrollYProgress, [0.35, 0.65], [320, 640]);
-  const boGoc = useTransform(scrollYProgress, [0.35, 0.65], [16, 24]);
-  const moVideoNen = useTransform(scrollYProgress, [0.4, 0.58], [0, 1]);
+  const gapXoay = useTransform(scrollYProgress, [0, 0.3], [-70, 0]);
+  const gapCo = useTransform(scrollYProgress, [0, 0.3], [0.85, 1]);
+  const moBen = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.85], [0, 1, 1, 0]);
+  const moGiua = useTransform(scrollYProgress, [0, 0.25], [0, 1]);
+  const rongBen = useTransform(scrollYProgress, [0.5, 0.95], ["29%", "0%"]);
+  const khoangBen = useTransform(scrollYProgress, [0.5, 0.95], [16, 0]);
+  const rongGiua = useTransform(scrollYProgress, [0.5, 0.95], ["39%", "100%"]);
+  const caoGiua = useTransform(scrollYProgress, [0.5, 0.95], [320, 640]);
+  const boGoc = useTransform(scrollYProgress, [0.5, 0.95], [16, 24]);
+  const moVideoNen = useTransform(scrollYProgress, [0.6, 0.92], [0, 1]);
 
   const [chayVideo, setChayVideo] = useState(false);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setChayVideo(v > 0.38 && v < 0.9));
+  useMotionValueEvent(quaManHinh, "change", (v) => setChayVideo(scrollYProgress.get() > 0.55 && v < 0.95));
 
   const the = "relative flex-shrink-0 overflow-hidden border border-white/10 bg-[#111]";
 
